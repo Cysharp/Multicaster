@@ -3,6 +3,7 @@ using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 
 using MessagePack;
+using SerializerFoundation.CodeAnalysis;
 
 namespace Cysharp.Runtime.Multicast.Internal;
 
@@ -61,6 +62,7 @@ internal static class DistributedGroupMessage
         return writer.ToArray();
     }
 
+    [NonCopyable]
     public ref struct Reader(ReadOnlyMemory<byte> message, MessagePackSerializerOptions options)
     {
         private MessagePackReader _reader = new(message);
